@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0b1020;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 92, 252, 0.14), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 90% 5%, rgba(56, 189, 248, 0.1), transparent 55%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1020;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #273252;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a4973;
+  }
+}
+
+@layer components {
+  .fm-card {
+    @apply bg-fm-surface/95 border border-fm-border rounded-2xl shadow-fm-card backdrop-blur-sm;
+  }
+
+  .fm-card-hover {
+    @apply fm-card transition-all duration-200 hover:border-fm-primary/40 hover:-translate-y-0.5;
+  }
+
+  .fm-input {
+    @apply w-full bg-fm-bg/80 border border-fm-border rounded-xl px-4 py-2.5 text-sm text-fm-text placeholder:text-fm-muted/70
+      focus:outline-none focus:border-fm-primary focus:ring-2 focus:ring-fm-primary/25 transition-all;
+  }
+
+  .fm-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-fm-muted mb-1.5;
+  }
+
+  .fm-btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-sm rounded-xl px-4 py-2.5 transition-all duration-150
+      disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-fm-bg;
+  }
+
+  .fm-btn-primary {
+    @apply fm-btn bg-fm-primary hover:bg-fm-primary-hover text-white shadow-fm-glow focus:ring-fm-primary;
+  }
+
+  .fm-btn-secondary {
+    @apply fm-btn bg-fm-elevated hover:bg-[#243054] text-fm-text border border-fm-border focus:ring-fm-secondary;
+  }
+
+  .fm-btn-accent {
+    @apply fm-btn bg-fm-accent/90 hover:bg-fm-accent text-slate-950 focus:ring-fm-accent;
+  }
+
+  .fm-btn-danger {
+    @apply fm-btn bg-fm-danger/15 hover:bg-fm-danger text-fm-danger hover:text-white border border-fm-danger/30 focus:ring-fm-danger;
+  }
+
+  .fm-btn-ghost {
+    @apply fm-btn text-fm-muted hover:text-fm-text hover:bg-white/5 focus:ring-fm-primary/40;
+  }
+
+  .fm-gradient-text {
+    @apply bg-gradient-to-r from-[#A78BFA] via-[#7C5CFC] to-[#38BDF8] bg-clip-text text-transparent;
+  }
+}
