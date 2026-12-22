@@ -327,14 +327,16 @@ export const AnalyticsPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-10 sm:grid-cols-15 md:grid-cols-18 gap-1.5" style={{ gridTemplateColumns: 'repeat(15, minmax(0, 1fr))' }}>
-            {streak.calendar.map((day) => (
-              <div
-                key={day.dateKey}
-                title={`${day.dateKey}: ${formatMinutes(day.minutes)} (${day.sessions} sessions)${day.qualified ? ' • Streak qualified ✓' : ''}`}
-                className={`aspect-square rounded-[4px] border transition-transform hover:scale-125 ${heatColor(day.minutes)}`}
-              />
-            ))}
+          <div className="overflow-x-auto pb-1">
+            <div className="grid gap-1.5 min-w-[340px]" style={{ gridTemplateColumns: 'repeat(15, minmax(0, 1fr))' }}>
+              {streak.calendar.map((day) => (
+                <div
+                  key={day.dateKey}
+                  title={`${day.dateKey}: ${formatMinutes(day.minutes)} (${day.sessions} sessions)${day.qualified ? ' • Streak qualified ✓' : ''}`}
+                  className={`aspect-square rounded-[4px] border transition-transform hover:scale-125 ${heatColor(day.minutes)}`}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="flex items-center justify-between text-[11px] text-fm-muted pt-1">
