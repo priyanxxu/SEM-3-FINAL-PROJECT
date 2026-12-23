@@ -3,11 +3,8 @@
 > **"Study Together. Stay Focused. Achieve More."**
 
 FocusMate is a full-stack **MERN** productivity and study accountability platform that helps students build consistent study habits through server-verified Pomodoro timers, real-time virtual study rooms, daily & weekly study goals, study streaks, group challenges, social accountability, and Recharts productivity analytics.
-
 ---
-
 ## Features
-
 - **Authentication & Security** — JWT auth (Bearer header + HttpOnly cookie), bcrypt password hashing, forgot/reset password flow, protected routes, profile editing, avatar uploads (Cloudinary with local disk fallback), password change, role-based access (`student` / `admin`), Helmet, CORS, rate limiting, and XSS + Mongo operator sanitization.
 - **Personalized Overview Dashboard** — Live KPIs from MongoDB: today's study time, daily goal progress bar, current & longest streaks, total verified sessions, 7-day Recharts area chart, active challenges, joined study rooms, streak reminders, and recent activity.
 - **Persistent Pomodoro Focus Timer** — Customizable focus/short break/long break durations, automatic cycle transitions, browser & audio chime notifications, task linking, and timer persistence across navigation via React Context. All focus durations are **server-verified against wall-clock elapsed time** (sessions ≥ 15 min qualify for streaks).
@@ -206,4 +203,4 @@ Create a free cluster on MongoDB Atlas, allow network access (`0.0.0.0/0` for Re
 
 ## License
 
-MIT © Priyanshu Kumar
+© Priyanshu Kumar
